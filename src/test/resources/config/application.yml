@@ -1,0 +1,5 @@
+# Nos testes, a tarefa do outbox e o consumidor ficam desligados.
+# Só os testes de mensageria ligam os dois.
+pedidos:
+  mensageria:
+    ativa: false

@@ -11,7 +11,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "management.endpoint.health.show-components=always")
 @Import(TestcontainersConfig.class)
 class AplicacaoSobeTest {
 
@@ -23,7 +24,7 @@ class AplicacaoSobeTest {
         var resposta = get("/actuator/health");
 
         assertThat(resposta.statusCode()).isEqualTo(200);
-        assertThat(resposta.body()).contains("\"status\":\"UP\"");
+        assertThat(resposta.body()).contains("\"status\":\"UP\"", "\"db\"", "\"rabbit\""); // banco e RabbitMQ conferidos
     }
 
     @Test

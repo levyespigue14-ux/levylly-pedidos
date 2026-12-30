@@ -51,6 +51,10 @@ public class Pedido {
         total = total.add(produto.getPreco().multiply(BigDecimal.valueOf(quantidade)));
     }
 
+    public void pagar() { mudarStatus(StatusPedido.PAGO); }
+
+    public void cancelar() { mudarStatus(StatusPedido.CANCELADO); }
+
     private void mudarStatus(StatusPedido novo) {
         status = novo;
         historico.add(new HistoricoStatus(novo));

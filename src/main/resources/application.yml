@@ -16,6 +16,15 @@ spring:
     port: 5672
     username: ${RABBITMQ_USER}
     password: ${RABBITMQ_PASSWORD}
+    # O outbox só marca como enviado com confirmação e sem devolução.
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
 
 server:
   port: 8080
+
+pedidos:
+  mensageria:
+    ativa: true # tarefa do outbox e consumidor de pagamento

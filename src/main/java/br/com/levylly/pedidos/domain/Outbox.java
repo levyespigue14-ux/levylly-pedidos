@@ -26,6 +26,7 @@ public class Outbox {
 
     public void marcarEnviado() { enviadoEm = Instant.now(); }
 
+    public UUID getId() { return id; }
     public UUID getPedidoId() { return pedidoId; }
     public Instant getEnviadoEm() { return enviadoEm; }
 }
