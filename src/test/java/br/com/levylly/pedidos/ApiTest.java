@@ -49,6 +49,10 @@ abstract class ApiTest {
                 .POST(HttpRequest.BodyPublishers.ofString(corpo)));
     }
 
+    HttpResponse<String> postVazio(String caminho) throws Exception {
+        return enviar(requisicao(caminho).POST(HttpRequest.BodyPublishers.noBody()));
+    }
+
     HttpResponse<String> get(String caminho) throws Exception {
         return enviar(requisicao(caminho));
     }

@@ -53,6 +53,8 @@ public class Pedido {
 
     public void pagar() { mudarStatus(StatusPedido.PAGO); }
 
+    public void enviar() { mudarStatus(StatusPedido.ENVIADO); }
+
     public void cancelar() { mudarStatus(StatusPedido.CANCELADO); }
 
     private void mudarStatus(StatusPedido novo) {

@@ -30,6 +30,11 @@ public class GatewayPagamentoSimulado implements GatewayPagamento {
         }
     }
 
+    @Override
+    public boolean foiCobrado(UUID pedidoId) {
+        return cobrancasDe(pedidoId) > 0;
+    }
+
     /** O "extrato" do serviço simulado: quantas cobranças o pedido tem (0 ou 1). */
     public int cobrancasDe(UUID pedidoId) {
         return Boolean.TRUE.equals(resultados.get(pedidoId)) ? 1 : 0;

@@ -15,7 +15,7 @@ class OutboxTest extends MensageriaTest {
 
     @Autowired RabbitMQContainer container;
     @Autowired AmqpAdmin admin;
-    @Autowired Binding binding;
+    @Autowired Binding ligacaoPagamento; // o nome escolhe entre as duas ligações
 
     @Test
     void eventoNaoSePerdeComRabbitFora() throws Exception {
@@ -38,18 +38,18 @@ class OutboxTest extends MensageriaTest {
     @Test
     void mensagemSemDestinoNaoContaComoEnviada() throws Exception {
         long produto = novoProduto(5);
-        admin.removeBinding(binding); // o RabbitMQ aceita, mas não tem fila para entregar
+        admin.removeBinding(ligacaoPagamento); // o RabbitMQ aceita, mas não tem fila para entregar
         java.util.UUID id;
         try {
             id = criar("tok_aprovado", item(produto, 1));
 
             await().during(Duration.ofSeconds(4)).atMost(PRAZO).until(() -> !enviado(id));
         } finally {
-            admin.declareBinding(binding);
+            admin.declareBinding(ligacaoPagamento);
         }
 
         esperarStatus(id, "PAGO");
         assertThat(enviado(id)).isTrue();
-        assertThat(binding.getRoutingKey()).isEqualTo(RabbitConfig.ROTA);
+        assertThat(ligacaoPagamento.getRoutingKey()).isEqualTo(RabbitConfig.ROTA);
     }
 }

@@ -3,6 +3,7 @@ package br.com.levylly.pedidos.service;
 import br.com.levylly.pedidos.domain.Outbox;
 import br.com.levylly.pedidos.domain.Pedido;
 import br.com.levylly.pedidos.domain.Produto;
+import br.com.levylly.pedidos.domain.StatusPedido;
 import br.com.levylly.pedidos.repository.OutboxRepository;
 import br.com.levylly.pedidos.repository.PedidoRepository;
 import br.com.levylly.pedidos.repository.ProdutoRepository;
@@ -52,6 +53,16 @@ public class PedidoService {
         pedidos.save(pedido);
         outbox.save(new Outbox(pedido.getId()));
         return pedido.getId();
+    }
+
+    @Transactional
+    public void enviar(UUID id) {
+        Pedido pedido = pedidos.travar(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Pedido não existe: " + id));
+        if (pedido.getStatus() != StatusPedido.PAGO) {
+            throw new StatusInvalidoException("Só pedido PAGO pode ser enviado; este está " + pedido.getStatus());
+        }
+        pedido.enviar();
     }
 
     @Transactional(readOnly = true)

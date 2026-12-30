@@ -19,6 +19,17 @@ spring:
     # O outbox só marca como enviado com confirmação e sem devolução.
     publisher-confirm-type: correlated
     publisher-returns: true
+    listener:
+      simple:
+        # Falha no pagamento: 1 tentativa + 2 repetições (3 no total), esperando 1s e 2s.
+        # Depois a mensagem vai para a dead-letter queue.
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-retries: 2
+          initial-interval: 1s
+          multiplier: 2
+          max-interval: 10s
     template:
       mandatory: true
 

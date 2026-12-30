@@ -13,4 +13,7 @@ public interface GatewayPagamento {
      * @throws FalhaGatewayException      falha técnica, vale tentar de novo
      */
     void cobrar(UUID pedidoId, String token, BigDecimal valor);
+
+    /** Consulta, sem cobrar nada: este pedido já foi cobrado? */
+    boolean foiCobrado(UUID pedidoId);
 }

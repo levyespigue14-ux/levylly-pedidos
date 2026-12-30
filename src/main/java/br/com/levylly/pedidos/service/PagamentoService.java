@@ -38,4 +38,21 @@ public class PagamentoService {
             cancelamento.cancelar(pedidoId);
         }
     }
+
+    /**
+     * Fim da linha para quem falhou 3 vezes. Antes de cancelar, pergunta ao gateway:
+     * a cobrança pode ter passado e só a gravação no banco ter falhado.
+     */
+    @Transactional
+    public void encerrarAposFalhas(UUID pedidoId) {
+        var pedido = pedidos.travar(pedidoId).orElse(null);
+        if (pedido == null || pedido.getStatus() != StatusPedido.CRIADO) {
+            return;
+        }
+        if (gateway.foiCobrado(pedidoId)) {
+            pedido.pagar();
+        } else {
+            cancelamento.cancelar(pedidoId);
+        }
+    }
 }

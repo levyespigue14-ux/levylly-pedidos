@@ -30,6 +30,12 @@ public class PedidoController {
         return ResponseEntity.created(URI.create("/pedidos/" + id)).body(service.buscar(id));
     }
 
+    @PostMapping("/{id}/enviar")
+    PedidoDetalhe enviar(@PathVariable UUID id) {
+        service.enviar(id);
+        return service.buscar(id);
+    }
+
     @GetMapping("/{id}")
     PedidoDetalhe buscar(@PathVariable UUID id) {
         return service.buscar(id);
