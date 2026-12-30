@@ -1,5 +1,7 @@
 # Levylly Pedidos
 
+[![CI](https://github.com/levyespigue14-ux/levylly-pedidos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/levyespigue14-ux/levylly-pedidos/actions/workflows/ci.yml)
+
 Uma loja de roupas não pode vender a mesma última peça para duas pessoas, cobrar um cliente duas vezes nem perder um pedido quando algo cai. Este é o back-end de pedidos que trata esses três problemas, feito como projeto de portfólio; **o pagamento é simulado, nenhum dinheiro é cobrado**.
 
 Java 21 · Spring Boot 4 · PostgreSQL · Flyway · RabbitMQ · Docker Compose · JUnit · Testcontainers
