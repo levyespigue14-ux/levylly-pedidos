@@ -1,0 +1,9 @@
+target/
+.env
+.superpowers/
+.idea/
+*.iml
+
+# documentos de trabalho, ficam só neste PC
+PROMPT-PEDIDOS.md
+docs/PLANO.md
