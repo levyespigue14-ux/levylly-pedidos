@@ -27,7 +27,7 @@ flowchart TD
 Precisa de Git e Docker. As portas 8080, 5434, 5672 e 15672 precisam estar livres.
 
 ```bash
-git clone <url-do-repositorio> levylly-pedidos
+git clone https://github.com/levyespigue14-ux/levylly-pedidos.git levylly-pedidos
 cd levylly-pedidos
 cp .env.example .env          # depois abra o .env e troque as duas senhas
 docker compose up --build -d --wait
@@ -145,4 +145,3 @@ Um teste só vale se falhar quando o código está errado. Quebrei cada proteç�
 - **Dead-letter sem limite:** se o banco ou o gateway não voltarem, a mensagem é tentada para sempre e segura as de trás.
 - **Mensagem ilegível é descartada**, só com registro no log.
 - **Sem rotas de produtos:** não dá para cadastrar nem listar produtos pela API.
-- **CI ainda não executado:** o arquivo está pronto, mas o projeto não foi publicado.
