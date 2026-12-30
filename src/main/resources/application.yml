@@ -9,7 +9,7 @@ spring:
     password: ${POSTGRES_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate # o Flyway cria as tabelas; o Hibernate só confere
     open-in-view: false
   rabbitmq:
     host: localhost
